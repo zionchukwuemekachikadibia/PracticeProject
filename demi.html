@@ -1,0 +1,298 @@
+<!--
+Demiglam Website Mockup + Production-ready Single-file HTML
+
+What you'll find below:
+1) Mockup notes & design rationale (quick reference)
+2) A single-file responsive website (HTML/CSS/JS)
+   - Hero with logo & tagline
+   - Featured Products grid (sample items)
+   - About section
+   - Contact form (front-end only)
+   - FAQ/Policies section
+   - Footer with social links
+   - Small JS mini-cart using localStorage (no backend)
+
+How to use:
+- Save this file as `index.html` and open in a browser.
+- Replace product images (placeholders) and product data with your own.
+- Replace the inline SVG logo with your final exported logo if you have a PNG/SVG.
+
+Design choices:
+- Palette: rose-gold / blush pink / soft silver accents
+- Fonts: cursive headline + clean sans-serif body for readability
+- Elements: subtle shadowing, soft rounded cards, feminine feel
+- Nail accent: small nail-shaped SVG integrated by the wordmark
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Demiglam — Slay the look, not your budget</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fbf6f7;
+      --paper:#fff6f7;
+      --pink:#f3c9d1; /* blush */
+      --rose:#d99aa8; /* rose-gold tone */
+      --accent:#c9a6ad; /* soft silver */
+      --text:#2b2b2b;
+      --muted:#7a6f72;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial; margin:0; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased}
+
+    /* Layout */
+    .container{max-width:1100px; margin:0 auto; padding:28px}
+    header{display:flex; align-items:center; justify-content:space-between; gap:20px}
+    .logo-wrap{display:flex; align-items:center; gap:16px}
+
+    /* SVG logo mark styling */
+    .logo-mark{width:64px; height:64px; display:inline-block}
+    .wordmark{font-family:'Great Vibes', cursive; font-size:36px; line-height:1; color:var(--rose); letter-spacing:0.5px}
+    .tagline{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px}
+
+    nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-weight:600}
+    .cta{background:linear-gradient(90deg,var(--rose), var(--pink)); color:white; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:600}
+
+    /* Hero */
+    .hero{display:flex; align-items:center; gap:40px; padding:36px 0}
+    .hero-left{flex:1}
+    .hero-right{flex:1; display:flex; align-items:center; justify-content:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6)); border-radius:18px; padding:24px; box-shadow:0 8px 30px rgba(0,0,0,0.06); width:100%; max-width:420px}
+    .hero h1{font-family:'Great Vibes', cursive; margin:0; font-size:48px; color:var(--rose)}
+    .hero p{margin:14px 0 0; color:var(--muted)}
+    .shop-btn{margin-top:18px; display:inline-block}
+
+    /* Product grid */
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px}
+    .card{background:var(--paper); border-radius:12px; padding:12px; box-shadow:0 6px 20px rgba(0,0,0,0.04); display:flex; flex-direction:column}
+    .thumb{height:220px; border-radius:10px; background:linear-gradient(135deg,var(--pink),#ffeef2); display:flex; align-items:flex-end; justify-content:center; overflow:hidden}
+    .price-row{display:flex; justify-content:space-between; align-items:center; margin-top:12px}
+    .price{font-weight:700; color:var(--rose)}
+    .add-btn{background:transparent; border:2px solid var(--rose); padding:8px 12px; border-radius:10px; cursor:pointer}
+
+    /* Sections */
+    section{padding:46px 0}
+    .about{display:flex; gap:28px; align-items:center}
+    .about img{width:280px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+
+    footer{padding:30px 0; border-top:1px solid rgba(0,0,0,0.03); color:var(--muted)}
+
+    /* Small nail icon integrated into wordmark (placed via pseudo) */
+    .wordmark--with-nail{position:relative; display:inline-block}
+    .wordmark--with-nail::after{
+      content:"";
+      position:absolute; right:-18px; top:6px; width:10px; height:18px; background:linear-gradient(180deg,var(--rose),var(--pink)); border-radius:10px; transform:rotate(-20deg); box-shadow:0 2px 6px rgba(0,0,0,0.08)
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .hero{flex-direction:column}
+      header{flex-direction:column; align-items:flex-start}
+    }
+    @media (max-width:600px){
+      .grid{grid-template-columns:1fr}
+      .wordmark{font-size:28px}
+      .logo-mark{width:52px;height:52px}
+      .hero h1{font-size:36px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-wrap">
+        <!-- Simple SVG mark that echoes the rose-gold silhouette + crown. Replace with final SVG/PNG if available -->
+        <svg class="logo-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0%" stop-color="#d99aa8"/>
+              <stop offset="100%" stop-color="#f3c9d1"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#g1)">
+            <path d="M32 6c4 0 6 2 8 2s4-2 6-2 6 2 6 8-4 10-6 14-6 8-12 8-12-4-16-8-6-8-6-14 3-10 8-10 6 0 12 2z" opacity="0.98"/>
+            <polygon points="28,6 32,0 36,6 44,8 32,12 20,8" opacity="0.95"/>
+          </g>
+        </svg>
+
+        <div>
+          <div class="wordmark wordmark--with-nail">Demiglam</div>
+          <div class="tagline">Slay the look, not your budget</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a class="cta" href="#shop">Shop Now</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main class="hero">
+      <div class="hero-left">
+        <div class="hero-card">
+          <h1>Elevate your look — affordably.</h1>
+          <p>Demiglam offers premium-looking wigs and hair extensions designed for everyday queens. Luxurious feel, down-to-earth prices.</p>
+          <a class="cta shop-btn" href="#shop">Shop Trending Styles</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <!-- Spotlight product mockup -->
+        <div class="hero-card" style="max-width:320px; text-align:center">
+          <div style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px">Featured</div>
+          <div style="height:220px; margin-top:12px; border-radius:10px; background:linear-gradient(135deg,var(--pink), #ffeef2); display:flex; align-items:center; justify-content:center;">
+            <!-- Placeholder wig illustration -->
+            <svg width="130" height="130" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="g2"><stop offset="0%" stop-color="#f3c9d1"/><stop offset="100%" stop-color="#d99aa8"/></linearGradient></defs>
+              <path fill="url(#g2)" d="M32 8c6 0 10 4 12 8s4 8 2 12-6 8-12 8-12-6-16-10S18 8 32 8z"/>
+            </svg>
+          </div>
+          <div style="margin-top:12px; font-weight:700">Bella Wave Wig</div>
+          <div style="color:var(--muted); font-size:14px">Natural-looking waves, breathable cap</div>
+          <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; align-items:center">
+            <div style="font-weight:700; color:var(--rose)">₦6,500</div>
+            <button class="add-btn" data-id="featured" onclick="addToCart(event)">Add</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SHOP -->
+    <section id="shop">
+      <div style="display:flex; justify-content:space-between; align-items:end">
+        <h2 style="margin:0">Trending Styles</h2>
+        <div style="color:var(--muted)">Cart: <span id="cart-count">0</span> items</div>
+      </div>
+
+      <div class="grid" id="products">
+        <!-- Product cards will be injected by JS. See sample data in script. -->
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about">
+        <div>
+          <h3>About Demiglam</h3>
+          <p>Demiglam began with a simple idea: every woman deserves to feel glamorous without spending a fortune. We curate comfortable, beautiful wigs and extensions so you can switch styles with confidence, whether it’s for daily wear or special events.</p>
+          <ul style="color:var(--muted)">
+            <li>Friendly prices, quality finishes</li>
+            <li>Guides for wig care and styling</li>
+            <li>Easy returns within 14 days</li>
+          </ul>
+        </div>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='100%' height='100%' fill='%23fff6f7'/><text x='50%' y='50%' font-family='Inter' font-size='20' text-anchor='middle' fill='%23d99aa8'>Your product photo here</text></svg>" alt="About Demiglam">
+      </div>
+    </section>
+
+    <!-- FAQ / Policies -->
+    <section id="faq">
+      <h3>FAQ & Policies</h3>
+      <div style="display:grid; gap:12px; margin-top:12px">
+        <details>
+          <summary>What is your return policy?</summary>
+          <div style="padding:8px 12px; color:var(--muted)">We accept returns within 14 days for unworn, unwashed items with the original packaging. Refunds processed after inspection.</div>
+        </details>
+        <details>
+          <summary>How long does shipping take?</summary>
+          <div style="padding:8px 12px; color:var(--muted)">Local delivery: 2-5 business days. Express available at checkout.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h3>Contact</h3>
+      <p style="color:var(--muted)">Questions? Send us a note and we’ll reply via email/WhatsApp.</p>
+      <form id="contact-form" style="max-width:600px; display:grid; gap:8px">
+        <input placeholder="Your name" required style="padding:10px; border-radius:8px; border:1px solid rgba(0,0,0,0.05)">
+        <input placeholder="Email or WhatsApp" required style="padding:10px; border-radius:8px; border:1px solid rgba(0,0,0,0.05)">
+        <textarea placeholder="Message" rows="4" style="padding:10px; border-radius:8px; border:1px solid rgba(0,0,0,0.05)"></textarea>
+        <button type="submit" class="cta" style="width:140px">Send</button>
+      </form>
+    </section>
+
+    <footer>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap">
+        <div style="display:flex; gap:14px; align-items:center">
+          <div style="width:48px; height:48px; border-radius:12px; background:linear-gradient(90deg,var(--rose),var(--pink));"></div>
+          <div>
+            <div style="font-weight:700">Demiglam</div>
+            <div style="font-size:13px; color:var(--muted)">Slay the look, not your budget</div>
+          </div>
+        </div>
+
+        <div style="color:var(--muted)">© Demiglam • All rights reserved</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Sample product data (replace with your real products)
+    const products = [
+      {id:'p1', name:'Bella Wave Wig', price:6500, desc:'Natural waves, breathable cap', img:null},
+      {id:'p2', name:'Luxe Bob', price:7200, desc:'Sleek bob with natural shine', img:null},
+      {id:'p3', name:'Goddess Curls', price:5900, desc:'Bouncy, soft curls for volume', img:null},
+      {id:'p4', name:'Silk Straight', price:4800, desc:'Pin-straight, protective style', img:null},
+      {id:'p5', name:'Classic Pony', price:3500, desc:'Easy clip-on ponytail', img:null},
+      {id:'p6', name:'Edge Control Kit', price:1200, desc:'Tame edges with gentle hold', img:null}
+    ];
+
+    function renderProducts(){
+      const container = document.getElementById('products');
+      container.innerHTML = '';
+      products.forEach(p=>{
+        const card = document.createElement('div'); card.className='card';
+        const thumb = document.createElement('div'); thumb.className='thumb';
+        thumb.innerHTML = `<svg width='160' height='160' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='g3'><stop offset='0%' stop-color='%23f3c9d1'/><stop offset='100%' stop-color='%23d99aa8'/></linearGradient></defs><path fill='url(#g3)' d='M32 8c6 0 10 4 12 8s4 8 2 12-6 8-12 8-12-6-16-10S18 8 32 8z'/></svg>`;
+        card.appendChild(thumb);
+        const title = document.createElement('div'); title.style.marginTop='10px'; title.style.fontWeight='700'; title.textContent = p.name;
+        const desc = document.createElement('div'); desc.style.color='var(--muted)'; desc.style.fontSize='14px'; desc.textContent = p.desc;
+        const prow = document.createElement('div'); prow.className='price-row';
+        const price = document.createElement('div'); price.className='price'; price.textContent = '₦' + p.price.toLocaleString();
+        const btn = document.createElement('button'); btn.className='add-btn'; btn.textContent='Add'; btn.dataset.id = p.id; btn.onclick = addToCart;
+        prow.appendChild(price); prow.appendChild(btn);
+        card.appendChild(title); card.appendChild(desc); card.appendChild(prow);
+        container.appendChild(card);
+      })
+    }
+
+    // Simple cart - stores quantities in localStorage
+    function getCart(){
+      return JSON.parse(localStorage.getItem('dg_cart') || '{}');
+    }
+    function setCart(c){ localStorage.setItem('dg_cart', JSON.stringify(c)); updateCartCount(); }
+    function addToCart(e){
+      const id = e.target?.dataset?.id || e.currentTarget?.dataset?.id || 'featured';
+      const cart = getCart(); cart[id] = (cart[id] || 0) + 1; setCart(cart);
+      e.target.textContent = 'Added'; setTimeout(()=>{ if(e.target) e.target.textContent='Add' },900);
+    }
+    function updateCartCount(){
+      const cart = getCart(); const count = Object.values(cart).reduce((s,n)=>s+n,0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    // Contact form - front-end acknowledgement
+    document.getElementById('contact-form').addEventListener('submit', function(ev){
+      ev.preventDefault(); alert('Thanks! We\'ll get back to you soon.'); this.reset();
+    })
+
+    // Init
+    renderProducts(); updateCartCount();
+  </script>
+</body>
+</html>
